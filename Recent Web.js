@@ -9,7 +9,7 @@ let n =400;
 
 function preload (){
   bg = loadImage ('assets/b82367f9e46fb1afe670056e86335287.jpg');
-  sound = loadSound ('assets/angel-awaken-pad-29142.mp3');
+  sound = loadSound ('creepy.mp3');
 }
 
 function setup() {

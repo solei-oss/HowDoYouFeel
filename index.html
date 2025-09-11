@@ -27,17 +27,53 @@
     <p><a href="#sketches" class="fog-link">Take A Walk In The Fog: </a></p>
 
     <div class="sketch-grid" id="sketches">
-      <div class="cell"><div id="sketch1" class="sketch-host"></div></div>
-      <div class="cell"><div id="sketch2" class="sketch-host"></div></div>
-      <div class="cell"><div id="sketch3" class="sketch-host"></div></div>
       <div class="cell"><div id="sketch4" class="sketch-host"></div></div>
+      <div class="cell"><div id="sketch3" class="sketch-host"></div></div>
+      <div class="cell"><div id="sketch2" class="sketch-host"></div></div>
+      <div class="cell"><div id="sketch1" class="sketch-host"></div></div>
     </div>
 
-    <div class="controls">
-      <button id="random-circle-color">color</button>
-    </div>
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-gallery">
+        <button class="footer-item" data-quote='growth; change; cycle of life: birth, death, rebirth'>
+          <img src="assets/spiral.png" alt="Spiral">
+        </button>
+        <button class="footer-item" data-quote='divine, protective, harmful'>
+          <img src="assets/eye.png" alt="Eye">
+        </button>
+        <button class="footer-item" data-quote='passion, transformation'>
+          <img src="assets/roses.png" alt="Rose">
+        </button>
+        <button class="footer-item" data-quote='protection, liberation, transcendence'>
+          <img src="assets/wing.png" alt="Wing">
+        </button>
+      </div>
 
-    <footer>"Angel wings sown into my back with black ribbon" - Nessa Barrett</footer>
+      <div class="quote-box" id="quoteBox">
+        <p id="quoteText">Click symbols to reveal significance</p>
+      </div>
+    </footer>
+
+    <!-- Footer quote reveal script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const items = document.querySelectorAll('.footer-item');
+        const quoteText = document.getElementById('quoteText');
+
+        items.forEach(item => {
+          item.addEventListener('click', () => {
+            const quote = item.getAttribute('data-quote');
+            quoteText.textContent = quote;
+          });
+        });
+      });
+    </script>
   </body>
 </html>
+
+
+
+
+
 

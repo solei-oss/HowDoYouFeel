@@ -5,67 +5,62 @@ html, body {
 }
 
 body {
-
-font-family: Arial, sans-serif;
-color: #dde3eb;
-text-align: center;
-background-image: url('DSC04540.jpg');
-background-size: cover;
-background-position: center;
-background-attachment: fixed;
-display: flex; /* enable flex layout */
-flex-direction: column; /* stack header, content, footer vertically */
-min-height: 100vh; /* fill the viewport height */
+  font-family: Arial, sans-serif;
+  color: #dde3eb;
+  text-align: center;
+  background-image: url('DSC04540.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex; /* enable flex layout */
+  flex-direction: column; /* stack header, content, footer vertically */
+  min-height: 100vh; /* fill the viewport height */
 }
-
 
 .header {
-    background-color: black; /* Sets the background color of the header element to light gray */
-    color: rgb(86, 72, 72); /* Sets the text color to dark gray */
-    font-size: 10px; /* Increases the font size */
-    font: bold; /* Makes the font bold */
-    font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;;
-    padding: 8px; /* Adds padding around the content */
-    text-align: left; /* Aligns text to the left */
+  background-color: black;
+  color: rgb(86, 72, 72);
+  font-size: 10px;
+  font-weight: bold;
+  font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;
+  padding: 8px;
+  text-align: left;
 }
 
-  h1 {
-    color: #ccc6c6; /* Sets color for all h1 elements */
-    background-color: #181414; /*Sets the background color of the h1 element to dark green */
-    font-size: 40px; /* Increases the font size */
-    font-family:"Lucida Handwriting", "Lucida Sans Typewriter", cursive;
-    height: 650px; /* Sets a fixed height of 0 pixels */
-    margin: 0; /* Removes default margin */
-    display: flex; /* Enables flexbox layout */
-    justify-content: center; /* Centers content horizontally */
-    padding-top: 20px; /* Adds padding to the top */
-    align-items: center;
-    }
+h1 {
+  color: #ccc6c6;
+  background-color: #181414;
+  font-size: 40px;
+  font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;
+  height: 650px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+  align-items: center;
+}
 
-  footer {
-    background-color: black; /* Sets the background color of the footer element to light gray */
-    height: 200px;/* Sets a fixed height of 250 pixels */
-    color: grey; /* Sets the text color to dark gray */
-    font-size: 20px; /* Increases the font size */
-    font: bold; /* Makes the font bold */
-    font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;;
-    padding: 35px; /* Adds padding around the content */
-    text-align: center; /* Aligns text to the left */
-    margin-top: 100px; /* Adjusts the top margin to reduce space above the paragraph */
-    margin-bottom: 100px; /* Adds space below the paragraph */
-    }
-  
 p {
-  background-color: black; /* Sets the background color of the header element to light gray */
-    color: rgb(71, 90, 90); /* Sets the text color to dark gray */
-    font-size: 20px; /* Increases the font size */
-    font: bold; /* Makes the font bold */
-    font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;;
-    padding: 45px; /* Adds padding around the content */
-    text-align: center; /* Aligns text to the left */
-    margin-top: 0px; /* Adjusts the top margin to reduce space above the paragraph */
-    margin-bottom: 200px; /* Adds space below the paragraph */
-    }
+  background-color: black;
+  color: rgb(71, 90, 90);
+  font-size: 20px;
+  font-weight: bold;
+  font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;
+  padding: 45px;
+  text-align: center;
+  margin-top: 0px;
+  margin-bottom: 200px;
+}
+
+.quote-box {
+  background: rgba(0,0,0,0.7);
+  color: #ccc6c6;
+  font-size: 16px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  max-width: 500px;
+  margin: 0 auto;
+}
 
 .fog-link {
   display: inline-block;
@@ -89,24 +84,22 @@ p {
   position: static;
   top: -550px;
   left: -250px;
- font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive; /* your desired font */
-  font-size: 16px;       /* change the size */
-  font-weight:normal;     /* make it bold */
-  color: #ccc6c6;        /* text color */
-  background-color: #332929; /* optional: background */
-
+  font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;
+  font-size: 16px;
+  font-weight: normal;
+  color: #ccc6c6;
+  background-color: #332929;
 }
 
 .sketch-host {
   margin: 20px auto;
   border: none;
   padding: 10px;
-  width: 400px;   /* same as canvas */
-  height: 400px;  /* same as canvas */
+  width: 400px;
+  height: 400px;
   background: transparent;
   position: relative;
 }
-
 
 .sketch-grid {
   width: 100%;
@@ -134,31 +127,78 @@ p {
   top: 10px;
   left: 10px;
   z-index: 10;
-  font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive; /* your desired font */
-  font-size: 16px;       /* change the size */
-  font-weight:normal;     /* make it bold */
-  color: #ccc6c6;        /* text color */
-  background-color: #332929; /* optional: background */
-  border-radius: 0; /* makes edges square */
-}
-
-#random-circle-color {
-  all: unset;        /* remove all inherited styles */
-  display: inline-block;
   font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;
   font-size: 16px;
   font-weight: normal;
   color: #ccc6c6;
   background-color: #332929;
-  border: none;
   border-radius: 0;
-  padding: 0px 4px;
-  cursor: pointer;
+}
+
+#sketch1 .colorbtn {
+  position: absolute;
+  top: 50px;
+  left: 10px;
+  z-index: 10;
+  font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;
+  font-size: 16px;
+  font-weight: normal;
+  color: #ccc6c6;
+  background-color: #332929;
+  border-radius: 0;
+}
+
+/* Footer styling */
+footer {
+  background-color: black;
+  color: grey;
+  font-size: 18px;
+  font-weight: bold;
+  font-family: "Lucida Handwriting", "Lucida Sans Typewriter", cursive;
+  padding: 20px 10px;
   text-align: center;
+  margin-top: 150px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-gallery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  transform: translateX(80px); /* moves everything 40px to the right */
 }
 
 
+.footer-item {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  width: 250px;  /* smaller default size */
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.footer-item img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-item:hover {
+  transform: scale(1.2);
+}
+
+/* Responsive adjustments for smaller devices */
 @media (max-width: 700px) {
+
   .controls {
     display: flex;
     width: min(200vh, 600px);
@@ -169,6 +209,7 @@ p {
     margin: -986px 315px 15px;
     position: relative;
   }
+
   .controls > * {
     width: 100%;
     font-size: 50px;
@@ -176,29 +217,42 @@ p {
   }
   
   .sketch-grid{
-    grid-template-columns: 2fr;
-    gap: 24px;
-    padding: 12 12px;
+    grid-template-columns: 1fr; /* single column on mobile */
+    gap: 15px;
+    padding: 12px;
   }
 
-  footer{
-    font-size: 15px;
-    height: 500px;
-    padding: 20px;
-    margin-top: 900px;
+  footer {
+    font-size: 14px;
+    padding: 15px 10px;
+    margin-top: 30px;
   }
+
+  .footer-item {
+    width: 110px;
+    height: 110px;
+  }
+
+  .footer-gallery {
+    gap: 8px;
+  transform: translateX(40px); /* moves everything 40px to the right */
+}
+
+
   .header {
     font-size: 10.5px;
     padding: 4px;
     text-align: left;
     margin: 0px 0px;
   }
+
   h1 {
     font-size: 40px;
     height: 400px;
     padding-top: 10px;
     margin-right: 0px;
   }
+
   body {
     font-family: Arial, sans-serif;
     color: hsl(214, 26%, 89%);
@@ -207,10 +261,11 @@ p {
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-    display: flex; /* enable flex layout */
-   flex-direction: column; /* stack header, content, footer vertically */
-    min-height: 100vh; /* fill the viewport height */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     padding-right: 0px;
+  }
 
   p {
     font-size: 15px;
@@ -219,7 +274,8 @@ p {
     margin-bottom: 60px;
   }
 }
+
     
-  }
+  
 
 

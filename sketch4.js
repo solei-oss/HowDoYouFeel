@@ -1,153 +1,96 @@
-let bg;
-let sound;
-let yoff = 0;
-let particles = []; // Array to hold all particles
-let circleColor;
-let animating = true;
-let value = 0;
-let n =400;  
-let shapeVertices = [];
+const s4 = (p) => {
+  let spirals = [];
+  let minDist = 10;
+  let mySound;
 
-function preload (){
-  bg = loadImage ('assets/b82367f9e46fb1afe670056e86335287.jpg');
-  fogSound = loadSound ('assets/angel-awaken-pad-29142.mp3');
+  p.preload = () => {
+    try {
+      mySound = p.loadSound('assets/menu.mp3');
+    } catch (err) {
+      console.warn('Sound failed to load', err);
+    }
+  };
+
+  p.setup = () => {
+    const c = p.createCanvas(400, 400);
+    c.parent('sketch4');
+    p.background(100, 45, 80); // initial background
+  };
+
+  p.draw = () => {
+    // Subtle fading trail
+    p.fill(55, 40, 40,5); // alpha < 255 gives fading effect
+    p.noStroke();
+    p.rect(0, 0, p.width, p.height);
+
+    // Update and display spirals
+    for (let sObj of spirals) {
+      sObj.update();
+      sObj.display();
+    }
+  };
+
+  p.mousePressed = () => {
+    if (p.mouseX >= 0 && p.mouseX <= p.width &&
+        p.mouseY >= 0 && p.mouseY <= p.height) {
+
+      let tooClose = spirals.some(sObj => p.dist(p.mouseX, p.mouseY, sObj.x, sObj.y) < minDist);
+      if (!tooClose) addSpiral(p.mouseX, p.mouseY);
+    }
+  };
+
+  function addSpiral(x, y) {
+    let startAngle = p.random(p.TWO_PI);
+    let startScalar = p.random(2, 5);
+    let speed = p.random(0.08, 0.15);
+    spirals.push(new Spiral(x, y, startAngle, startScalar, speed));
+
+if (mySound && mySound.isLoaded()) {
+  mySound.stop();   // stop any currently playing sound
+  mySound.play();   // play from the beginning
 }
 
-function setup() {
-	const c = createCanvas(400, 400);
-  c.parent('sketch1');  // attach canvas inside the <div id="sketch">
-
-    // ADD: initialize circle color
-  circleColor = color(200, 200, 200, 200);
-
-  // ADD: bind event for random color button
-  document.getElementById('random-circle-color').addEventListener('click', () => {
-    circleColor = color(random(30, 70), random(30, 70), random(30, 70), 200);
-  });
-  const fogLink = document.querySelector('.fog-link');
-    fogLink.addEventListener('click', function () {
-      if (fogSound && !fogSound.isPlaying()) {
-        fogSound.play();
-      }
-    });
-
-let animBtn = createButton('pause');
-animBtn.position(330, 330); 
-animBtn.parent('sketch1'); 
-
-animBtn.addClass('anim-btn');
-
-animBtn.mousePressed(() => {
-  animating = !animating;
-  animBtn.html(animating ? 'pause' : 'play');
-});
-
-}
-
-class Particle {
-  constructor() {
-    this.x = random(width);
-    this.y = 0;
-    this.vy = random(1, 3); // random downward velocity
-    this.alpha = 120; // full opacity
   }
 
-  update() {
-    this.vy+=1
-    this.y += this.vy; // move the particle upward
-    this.alpha -= 5; // fade out 
-  }
+  class Spiral {
+    constructor(x, y, angle, scalar, speed) {
+      this.x = x;
+      this.y = y;
+      this.angle = angle;
+      this.scalar = scalar;
+      this.speed = speed;
+      this.growthRate = speed * 1.2;
+      this.prevX = this.x + p.cos(this.angle) * this.scalar;
+      this.prevY = this.y + p.sin(this.angle) * this.scalar;
+      this.col = p.color(255);
+      this.active = true;
+    }
 
-  show() {
-    noStroke();
-    fill(0, 10, 90, this.alpha);
-    ellipse(this.x, this.y, 2, 25);
-  }
+    update() {
+      if (!this.active) return;
+      this.angle += this.speed;
+      this.scalar += this.growthRate;
+      if (this.scalar > 100) this.active = false;
+    }
 
-  isFinished() {
-    return this.alpha <= 10; // Particle is finished when it's fully transparent
-  }
-}
-
-function draw() {
-  clear ();
-  push();
-  // n--;
-  if (animating){
-    n--;
-  }
-  if (n < 0) {
-    n = 400;
-  }
-  translate(width / 2, n);
-	rotate (PI/2 *-1);
-
-	stroke('black');
-   // Two parameters means grayscale with transparency
-  fill(circleColor);  // white with 10% transparency
-	strokeWeight(.3);
-
-	let da = PI / 500;
-	let dx = 0.05;
-
-	let xoff = 0;
-
-
-shapeVertices = []; // clear previous frame's shape
-
-beginShape();
-for (let a = 0; a <= PI; a += da) {
-  let n = noise(xoff, yoff);
-  let r = sin(2 * a) * map(n, 0, 1.5, 80, 300);
-  let x = r * cos(a);
-  let y = r * sin(a);
-
-  // Save vertex (in transformed space)
-  shapeVertices.push([x + width / 2, y + n]);  // Adjust for canvas translation
-
-  if (a < PI) {
-    xoff += dx;
-  } else {
-    xoff -= dx;
-  }
-
-  vertex(x, y);
-}
-endShape();
-
-
-	yoff += 0.09;
-  pop();
-  // add a new particle to the system every frame
-  for (let n = 0; n<3; n ++){
-    particles.push(new Particle());
-  }
-
-  // loop through each particle in reverse order
-  for (let i = particles.length - 1; i >= 5; i--) {
-    particles[i].update(); // update the particle's position
-    particles[i].show(); // display the particle
-
-    // remove the particle from the array if it's finished
-    if (particles[i].isFinished()) {
-      particles.splice(i, 1);
+    display() {
+      if (!this.active) return;
+      let x = this.x + p.cos(this.angle) * this.scalar;
+      let y = this.y + p.sin(this.angle) * this.scalar;
+      p.stroke(this.col);
+      p.strokeWeight(1.5);
+      p.line(this.prevX, this.prevY, x, y);
+      this.prevX = x;
+      this.prevY = y;
     }
   }
-   // Border around canvas
-noFill();
-stroke(0);       // black border 
-strokeWeight(15);   // thickness
-rect(0, 0, width, height);
+};
 
-}
+new p5(s4, 'sketch4');
 
-// function mousePressed() {
-//   // Update the grayscale value.
-//   // value += 50;
-//   // n--;
-//   if (animating){
-//     animating = false;
-//   } else {
-//     animating = true;
-//   }
-// }
+
+
+
+
+
+

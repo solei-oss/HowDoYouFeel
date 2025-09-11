@@ -19,12 +19,42 @@ const s2 = (p) => {
   };
 
   p.setup = () => {
-    const c = p.createCanvas(400, 400); // Match sketch1 size
-    c.parent('sketch2'); // Attach canvas to div
+    const c = p.createCanvas(400, 400);
+    c.parent('sketch2');
 
     p.noStroke();
     burnLayer = p.createGraphics(p.width, p.height);
     burnLayer.clear();
+
+    // 🔹 Scoped mouse events for this canvas only
+    c.mousePressed(() => {
+      if (burnSound && !burnSound.isPlaying()) {
+        burnSound.loop();
+      }
+    });
+
+    c.mouseReleased(() => {
+      if (burnSound && burnSound.isPlaying()) {
+        burnSound.stop();
+      }
+    });
+
+    c.mouseMoved(() => {
+      if (p.mouseIsPressed) {
+        for (let i = 0; i < 5; i++) {
+          let offsetX = p.random(-15, 15);
+          let offsetY = p.random(-15, 15);
+          let burnX = p.mouseX + offsetX;
+          let burnY = p.mouseY + offsetY;
+
+          burnLayer.noStroke();
+          burnLayer.fill(0, 10);
+          burnLayer.ellipse(burnX, burnY, p.random(40, 60));
+
+          fogParticles.push(new FogParticle(burnX, burnY, p));
+        }
+      }
+    });
   };
 
   p.draw = () => {
@@ -37,27 +67,6 @@ const s2 = (p) => {
       fogParticles[i].show();
       if (fogParticles[i].finished()) fogParticles.splice(i, 1);
     }
-  };
-
-  p.mouseDragged = () => {
-    if (burnSound && !burnSound.isPlaying()) burnSound.play();
-
-    for (let i = 0; i < 5; i++) {
-      let offsetX = p.random(-15, 15);
-      let offsetY = p.random(-15, 15);
-      let burnX = p.mouseX + offsetX;
-      let burnY = p.mouseY + offsetY;
-
-      burnLayer.noStroke();
-      burnLayer.fill(0, 10);
-      burnLayer.ellipse(burnX, burnY, p.random(40, 60));
-
-      fogParticles.push(new FogParticle(burnX, burnY, p));
-    }
-  };
-
-  p.mouseReleased = () => {
-    if (burnSound && burnSound.isPlaying()) burnSound.stop();
   };
 
   class FogParticle {
@@ -102,9 +111,8 @@ const s2 = (p) => {
 };
 
 // Initialize after DOM is loaded
-window.onload = () => {
   new p5(s2);
-};
+
 
 
 
